@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================================
+   Design Tokens — Primary: Red (#ef233c)
+   Inspired by Blog-website + esim-master patterns
+   ================================================ */
+
+:root {
+  --font-sans: 'DM Sans', 'Inter', system-ui, sans-serif;
+
+  /* Backgrounds */
+  --background:       #ffffff;
+  --foreground:       #111111;
+
+  /* Card */
+  --card:             #fafafa;
+  --card-foreground:  #111111;
+
+  /* UI */
+  --border:           #e8e8e8;
+  --input:            #f5f5f5;
+  --ring:             #ef233c;
+
+  /* Muted */
+  --muted:            #f5f5f5;
+  --muted-foreground: #6b7280;
+
+  /* Primary — Red */
+  --primary:          #ef233c;
+  --primary-second:   #d90429;
+  --primary-dark:     #9d0208;
+  --primary-light:    #ff4d6d;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
+  --gradient-hero:    linear-gradient(135deg, #ef233c 0%, #d90429 60%, #fff5f5 100%);
+
+  /* Shadows */
+  --shadow-card:  0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-card-hover: 0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-primary: 0 8px 24px -4px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.dark {
+  --background:       #0a0a0a;
+  --foreground:       #ffffff;
+
+  --card:             #141414;
+  --card-foreground:  #ffffff;
+
+  --border:           #262626;
+  --input:            #1f1f1f;
+  --ring:             #ef233c;
+
+  --muted:            #1a1a1a;
+  --muted-foreground: #a6a6a6;
+
+  /* Primary giữ nguyên đỏ, hoặc sáng hơn chút cho dark bg */
+  --primary:          #ff4d6d;
+  --primary-second:   #ef233c;
+  --primary-dark:     #d90429;
+  --primary-light:    #ff6b85;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #ff4d6d 0%, #ef233c 100%);
+  --gradient-hero:    linear-gradient(135deg, #ff4d6d 0%, #ef233c 60%, #1a0005 100%);
+
+  /* Shadows — dark mode cần opacity cao hơn */
+  --shadow-card:       0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 4px 24px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4);
+  --shadow-primary:    0 8px 24px -4px color-mix(in srgb, #ef233c 35%, transparent);
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+/* Swiper-style pill pagination */
+@keyframes pill-expand {
+  from { width: 6px; }
+  to   { width: 24px; }
+}
+
+/* ── Base ──────────────────────────────────── */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply antialiased;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5 { @apply scroll-mt-24; }
+  * { border-color: var(--border); }
+
+  /* Eliminate 300ms tap delay on all interactive elements globally */
+  a, button, [role="button"], input[type="submit"], input[type="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* ── Components ────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white
+           transition-all duration-200 shadow-sm;
+    background: var(--gradient-primary);
+    touch-action: manipulation;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #d90429, #9d0208);
+    box-shadow: var(--shadow-primary);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold
+           border transition-all duration-200;
+    color: var(--primary-dark);
+    border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    background: color-mix(in srgb, var(--primary) 6%, transparent);
+    touch-action: manipulation;
+  }
+  .btn-outline:hover {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+  }
+
+  /* Badges — solid white bg so they're readable on any image or page background */
+  .badge-primary {
+    @apply inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full;
+    background: #ffffff;
+    color: var(--primary-dark);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  }
+  .badge-primary:hover {
+    background: color-mix(in srgb, var(--primary) 6%, #ffffff);
+    border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  }
+
+  /* Tags */
+  .tag-badge {
+    @apply inline-block px-3 py-1 text-xs font-medium rounded-full transition-all duration-200;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    border: 1px solid var(--border);
+    touch-action: manipulation;
+  }
+  .tag-badge:hover {
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    color: var(--primary-dark);
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    transform: translateY(-1px);
+  }
+
+  /* Cards */
+  .card-base {
+    @apply rounded-2xl overflow-hidden transition-all duration-300;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+  .card-base:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Section tag marker (Blog-website style) */
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3;
+    color: var(--primary);
+  }
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* Regular grid card — shadow handled in CSS to avoid event handlers in Server Components */
+  .card-grid-item {
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card-grid-item:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+
+  /* Category pill (hover via CSS — no JS event handlers needed in Server Components) */
+  .category-pill {
+    @apply inline-block px-3.5 py-1.5 rounded-full text-xs font-medium border
+           transition-all duration-200 hover:shadow-sm hover:-translate-y-px;
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    background: var(--background);
+    touch-action: manipulation;
+  }
+  .category-pill:hover {
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    color: var(--primary-dark);
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply relative px-3.5 py-1.5 text-sm rounded-lg transition-all duration-200 font-medium;
+    color: var(--muted-foreground);
+    touch-action: manipulation;
+  }
+  .nav-link:hover {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+  .nav-link.active {
+    color: var(--primary-dark);
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+  }
+
+  /* Gradient utility */
+  .bg-primary-gradient { background: var(--gradient-primary); }
+}
+
+/* ── Utilities ─────────────────────────────── */
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, #ef233c, #d90429);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effects */
+  .shadow-premium {
+    box-shadow: 0 20px 40px -12px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Animations */
+  .animate-fade-up  { animation: fade-up 0.45s ease-out forwards; }
+  .animate-fade-in  { animation: fade-in 0.35s ease-out forwards; }
+  .animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+  /* Grid dot pattern */
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar        { height: 4px; width: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track  { background: var(--muted); border-radius: 999px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb  { background: var(--primary); border-radius: 999px; }
+
+  /* Line clamp utilities (complementing Tailwind's) */
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* iOS safe-area helpers */
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px); }
+  .mb-safe { margin-bottom: max(env(safe-area-inset-bottom, 0px), 0px); }
+
+  /* Ensure minimum 44px tap targets on mobile */
+  .min-tap { min-height: 44px; min-width: 44px; }
+}
